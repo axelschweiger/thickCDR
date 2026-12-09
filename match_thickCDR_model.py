@@ -808,6 +808,7 @@ def extract_all(model_id,model_path,gridName,file_varnames,ncdf_varnames=['sit',
 RUNS={
     '1c':   dict(model='CAPMAS',gridName='912X672',model_group='912X672',dist_thresh=10.,nt=44,file_varnames=['heff','snow']),
     '2c':   dict(model='CAPMAS',gridName='912X672',model_group='912X672',dist_thresh=10.,nt=21,file_varnames=['heff','snow']),
+    '2c1':  dict(model='CAPMAS',gridName='912X672',model_group='912X672',dist_thresh=10.,nt=12,file_varnames=['heff','snow']), # 2003-2014
     '2g':   dict(model='BIOMAS',gridName='752X240',model_group='752X240',dist_thresh=10.,nt=76,file_varnames=['hiday','snowday']),
     '1e':   dict(model='BIOMAS',gridName='752X240',model_group='752X240',dist_thresh=25.,nt=44,file_varnames=['heff','snow']), # no daily snow
     '2cfs1':dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=46,file_varnames=['hiday','snowday']),
