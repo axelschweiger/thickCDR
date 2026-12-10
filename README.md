@@ -31,3 +31,16 @@ month before a shorter one, or early on 1 March, goes to the neighbouring month)
 
 `toThick()` returns a copy and subtracts the 0.29 m submarine draft bias only once. It is safe
 to call again on the result.
+
+## Scale / representativeness
+
+CDR records are tracks or points, model values are ~30 km cell means. How this biases RMSE, r and
+slopes, the measured representativeness error (AIR-EM 0.30-0.39 m) and which statistics to use:
+`SCALE_AND_REPRESENTATIVENESS.md`.
+
+## Coastal fast-ice stations (CanCoast, ECCC 2002-2024, Utqiagvik)
+
+`cancoast_check.py`: a separate check for the drill-hole stations, which the general CDR comparison leaves out.
+- Model h/a (ice-only) at the nearest ocean cell is compared with the station's ice-only thickness.
+- The ECCC 2002-2024 file and the Utqiagvik mass-balance site extend the CDR past 2013.
+- Usage and the docstring are in the script. First results: `~/projects/icemodel/PISCES/thickness/cancoast/README.md`.
