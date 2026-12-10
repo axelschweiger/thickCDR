@@ -25,7 +25,9 @@ Both modes give the same points and model times. About 0.04% of points are almos
 equidistant from two grid cells and the two modes can pick different cells for those.
 
 Monthly files (`heff`, `snow`) are time-stamped on the 1st of the month. They are moved to
-mid-month before matching. Observations are matched to the nearest model time within 15 days.
+mid-month before matching. Observations are matched to the nearest model time: within 15 days for daily fields, within 16 days of the
+nearest mid-month for monthly fields (nearly always the month they fall in; an obs in the last hours of a 31-day
+month before a shorter one, or early on 1 March, goes to the neighbouring month).
 
 `toThick()` returns a copy and subtracts the 0.29 m submarine draft bias only once. It is safe
 to call again on the result.

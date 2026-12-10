@@ -714,9 +714,16 @@ def extract_points(files,ncvar,obs_time,iy,ix,monthly=False,max_days=15):
     mtimes,file_id,local_t=model_file_times(files,monthly=monthly)
     k=mtimes.get_indexer(pd.DatetimeIndex(obs_time),method='nearest')
     model_time=mtimes.values[k]
-    # same criterion as merge_pointDB_withCDR: abs(diff.dt.days) <= max_days
-    diff_days=pd.TimedeltaIndex(model_time-obs_time).days
-    valid=(k>=0) & (np.abs(diff_days)<=max_days)
+    if monthly:
+        # nearest mid-month within 16 days: nearly every obs goes to its own month (up to 15.5 days from mid-month,
+        # plus fractional obs times); at a few month boundaries it can go to the neighbouring month.
+        # (.days floors negative differences, so -15.2 days would count as -16)
+        diff_days=(model_time-obs_time)/np.timedelta64(1,'D')
+        valid=(k>=0) & (np.abs(diff_days)<=max(max_days,16))
+    else:
+        # same criterion as merge_pointDB_withCDR: abs(diff.dt.days) <= max_days
+        diff_days=pd.TimedeltaIndex(model_time-obs_time).days
+        valid=(k>=0) & (np.abs(diff_days)<=max_days)
     values=np.full(obs_time.size,np.nan,dtype='float32')
     fk=file_id[k];tk=local_t[k]
     attrs={}
