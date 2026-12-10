@@ -812,7 +812,62 @@ RUNS={
     '2g':   dict(model='BIOMAS',gridName='752X240',model_group='752X240',dist_thresh=10.,nt=76,file_varnames=['hiday','snowday']),
     '1e':   dict(model='BIOMAS',gridName='752X240',model_group='752X240',dist_thresh=25.,nt=44,file_varnames=['heff','snow']), # no daily snow
     '2cfs1':dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=46,file_varnames=['hiday','snowday']),
-    '2sstC':dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snowday']), # public PIOMAS
+    '2sstC':dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snowday']), # public PIOMAS: popsicle to 2021, miz from 2022
+    '2lw':  dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snow']), # CFS-forced, candidate successor to 2sstC; no daily snow, monthly snow used
+    '2lwd': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snow']), # CFS-forced; no daily snow, monthly snow used
+    '2lwd1': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snow']), # 2lwd with pond drainage dpscale 0.015
+    '2lwd1_1014': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # Zhang's 2lwd1, 2010-2014 only (links), tuning reference
+    '2lwd1b_ctl': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: 2lwd1 no DA, control (leads)
+    '2lwd1b_d32': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: 2lwd1 no DA, ice_drag 0.0032
+    '2lwd1_d32': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: 2lwd1 DA, ice_drag 0.0032
+    '2lwd1b_d35': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: 2lwd1 no DA, ice_drag 0.0035
+    'E1_base_nd': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: ERA5, 2lwd1 settings, no DA
+    'E1_base_da': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: ERA5, 2lwd1 settings, DA
+    'E2_d32_nd': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: ERA5 no DA, ice_drag 0.0032
+    'E3_awi60_nd': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: ERA5 no DA, albedo_warm_ice 0.60
+    'E3_awi55_nd': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: ERA5 no DA, albedo_warm_ice 0.55
+    'B0L_nd': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: CFS (corrected inputs) no DA, leads
+    'P_cfs_da0_drg_v0': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snow']), # Narwhal baseline 1979-2025: no DA of any kind, ice_drag 0.0032
+    'P_cfs_da100_drg_v0': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snow']), # Narwhal baseline 1979-2025: CDR DA, ice_drag 0.0032
+    'B0L_da': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: CFS (corrected inputs) DA, leads
+    'E2_d23_nd': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: ERA5 no DA, ice_drag 0.0023, leads
+    'E3_awi70_nd': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: ERA5 no DA, albedo_warm_ice 0.70, leads
+    'E2_d20_nd': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: ERA5 no DA, ice_drag 0.0020, leads
+    'E3_aws75_nd': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: ERA5 no DA, albedo_warm_snow 0.75, leads
+    'B0L_d32_nd': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: CFS (corrected) no DA, ice_drag 0.0032, leads
+    'B0L_sw91_nd': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: CFS (corrected) no DA, DSWRF x0.91 Apr-Sep, leads
+    'B0L_aws75_nd': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014: CFS (corrected) no DA, albedo_warm_snow 0.75, leads
+    'T_ctl': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-15, leads): CFS no DA control P_cfs_da0_bgrow
+    '1sst': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snow']), # Zhang 1sst: public code, NCEP/NCAR forcing, no DA (nc 1979-2025 by tuning_suite)
+    'L_a65k1': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snow']), # a65_keel1 1979-2025, no DA, old mask (leads P_cfs_da0_a65k1_long)
+    'L_A_d27': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snow']), # a65_keel1 + ice_drag 0.0027, no DA, 1979-2025 (leads A_d27, 2026-12-02)
+    'L_D_a65k1_d27': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snow']), # a65_keel1 + ice_drag 0.0027, CDR DA + SST nudging, 1979-2025 (leads D_a65k1_d27)
+    '2lwd3': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snow']), # Zhang 2lwd3: 2lwd1 with pond drainage dpscale 0.010, DA, original mask, 1979-2025
+    'T_ofx3b': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-15, leads): + ocean heat storage (locean_flux, ch_ustar 0.003, NEWV_OW fix)
+    'T_dpr_aws80': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-15, leads): + daily precip + albedo_warm_snow 0.80
+    'T_ofx3b_dpr_aws80': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-15, leads): storage + daily precip + aws 0.80
+    'T_ofx3b_dpr_aws80_hs25': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-15, leads): storage + dpr + aws80 + hstar 25
+    'T_ofx3b_dpr_aws80_itdfix': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-15, leads): storage + dpr + aws80 + 1 May ITD reshape to IceBridge
+    'T_r58': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-15, leads): sw_rfrac 0.58 (two-band SW absorption, Jerlov I) on the control
+    'T_ofx3b_r58': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-15, leads): storage (locean_flux, ch_ustar 3e-5) + sw_rfrac 0.58
+    'T_ofx3b_dpr_aws80_r58': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-15, leads): storage + dpr + aws80 + sw_rfrac 0.58
+    'T_ofx3b_dpr_aws80_r77': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-15, leads): storage + dpr + aws80 + sw_rfrac 0.77 (Jerlov II)
+    'T_hs25_kml6': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-15, leads): candidate + hstar 25 + kml_heat 6
+    'T_hs25_kml4': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-15, leads): candidate + hstar 25 + kml_heat 4
+    'T_hs25_kml3': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-15, leads): candidate + hstar 25 + kml_heat 3
+    'T_hs25_aws70': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-16, leads): candidate with albedo_warm_snow 0.70 (volume-first base a70, P_cfs_da0_hs25_aws70)
+    'T_cand_keel1': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-16, leads): candidate + keel_p 1 (thickness-weighted bottom melt)
+    'T_a70_keel2': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-16, leads): a70 + keel_p 2
+    'T_a65_keel2': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-16, leads): aws 0.65 + keel_p 2
+    'T_a65_keel1': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-16, leads): aws 0.65 + keel_p 1
+    'T_a65k1_t20': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-16, leads): a65_keel1 + turn_water 20
+    'T_a65k1_t15': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-16, leads): a65_keel1 + turn_water 15
+    'T_a65k1_cs2awi': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2011-2014 (2026-11-17, leads): a65_keel1 restarted Jan 2011 from AWI CryoSat thickness
+    'T_a65k1_cs2uit': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2011-2014 (2026-11-17, leads): a65_keel1 restarted Jan 2011 from UiT CryoSat thickness
+    'T_a65_keel1_awi55': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-16, leads): aws 0.65 + keel_p 1 + albedo_warm_ice 0.55
+    '2lwd2': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snow']), # 2lwd with warm-ice albedo 0.58
+    '2sst_miz':dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snowday']), # 2sst, miz integration throughout
+    '2sst4':dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snowday']), # Zhang: 2sst (miz) with CDR SIC assimilated instead of ic_nsidc
     '3sst': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=46,file_varnames=['hiday','snowday']), # no snowday nc as of 2026-11-02
     # GIOMAS: Arctic cells are ~27-33 km (median), up to ~45 km, so a larger threshold than 360X120
     '2cfs': dict(model='GIOMAS',gridName='360X276',model_group='360X276',dist_thresh=35.,nt=47,file_varnames=['hiday','snowday']),
