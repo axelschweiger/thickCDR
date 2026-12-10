@@ -1,0 +1,5 @@
+# generated: model matchups, logs, caches
+extractDir*/
+logs/
+__pycache__/
+.ipynb_checkpoints/
