@@ -20,13 +20,26 @@ import datetime as dt
 from scipy import spatial
 from dask.diagnostics import ProgressBar
 from sklearn.neighbors import BallTree, KDTree
-sys.path.append('/home/axel/ax_python_lib/im')
-from model_maps_arctic import *
-import flox
-sys.path.append('/home/axel/ax_python_lib/axel_utilities')
-import axutil
+# Axel's im and axel_utilities repos: needed for the extraction and plotting functions here, not for the statistics
+# (toThick, source_stats, ax_thick2draft) the model_validation suite uses, so the module imports without them.
+sys.path.append(os.environ.get('THICKCDR_IM', '/home/axel/ax_python_lib/im'))
+sys.path.append(os.environ.get('THICKCDR_AXUTIL', '/home/axel/ax_python_lib/axel_utilities'))
+try:
+    from model_maps_arctic import *
+except ImportError:
+    pass
+try:
+    import axutil
+except ImportError:
+    class axutil:  # the one function used here
+        @staticmethod
+        def lonTo180(lon):
+            return ((np.asarray(lon) + 180.) % 360.) - 180.
+try:
+    import ax_im_utils as im
+except ImportError:
+    im = None
 import pandas as pd
-import ax_im_utils as im
 #import xoak
 def preprocess_ObsAndModel(ds): 
     ds=ds.sortby('cdr_index')
