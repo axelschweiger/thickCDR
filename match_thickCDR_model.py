@@ -863,6 +863,7 @@ RUNS={
     'L_a65k1': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snow']), # a65_keel1 1979-2025, no DA, old mask (leads P_cfs_da0_a65k1_long)
     'L_A_d27': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snow']), # a65_keel1 + ice_drag 0.0027, no DA, 1979-2025 (leads A_d27, 2026-12-02)
     'L_D_a65k1_d27': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snow']), # a65_keel1 + ice_drag 0.0027, CDR DA + SST nudging, 1979-2025 (leads D_a65k1_d27)
+    'D2_dp12c': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=48,file_varnames=['hiday','snow']), # PIOMAS-NG DA candidate D2_dp12 as one continuous run 1979-2026 (leads, NG grid c9p; nc linked under 360X120)
     '2lwd3': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=47,file_varnames=['hiday','snow']), # Zhang 2lwd3: 2lwd1 with pond drainage dpscale 0.010, DA, original mask, 1979-2025
     'T_ofx3b': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-15, leads): + ocean heat storage (locean_flux, ch_ustar 0.003, NEWV_OW fix)
     'T_dpr_aws80': dict(model='PIOMAS',gridName='360X120',model_group='360X120',dist_thresh=25.,nt=5,file_varnames=['hiday','snow']), # tuning 2010-2014 (2026-11-15, leads): + daily precip + albedo_warm_snow 0.80
